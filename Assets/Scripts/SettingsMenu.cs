@@ -69,6 +69,7 @@ public class SettingsMenu : MonoBehaviour
 
     public void Open()
     {
+        AudioManager.Play(AudioManager.Sound.UIOpen);
         gameObject.SetActive(true);   // runs Awake the first time, so the dropdowns have their options
 
         // Show the saved values (without triggering the listeners).
@@ -94,6 +95,7 @@ public class SettingsMenu : MonoBehaviour
 
     public void Close()
     {
+        AudioManager.Play(AudioManager.Sound.UIClose);
         PlayerPrefs.Save();
         overlay.interactable = false;   // no double clicks while closing
 
@@ -109,6 +111,7 @@ public class SettingsMenu : MonoBehaviour
 
     private void SetTab(bool audio, bool animate)
     {
+        if (animate) AudioManager.Play(AudioManager.Sound.UISwitch);
         audioTab.color = audio ? audioColor : offTabColor;
         graphicsTab.color = audio ? offTabColor : graphicsColor;
         audioTabLabel.color = audio ? cream : offLabelColor;

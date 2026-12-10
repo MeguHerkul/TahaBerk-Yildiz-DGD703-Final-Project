@@ -28,6 +28,7 @@ public class FallingPlatform : MonoBehaviour
         busy = true;
         DOTween.Sequence()
             .Append(transform.DOShakePosition(shakeTime, new Vector3(0.08f, 0.02f, 0.08f), 30, 90, false, false))
+            .AppendCallback(() => AudioManager.Play(AudioManager.Sound.Vanish, 0.05f))
             // short drop while it shrinks away to nothing, so it vanishes instead of hanging below
             .Append(transform.DOMoveY(start.y - 0.8f, vanishTime).SetEase(Ease.InQuad))
             .Join(transform.DOScale(Vector3.zero, vanishTime).SetEase(Ease.InBack))

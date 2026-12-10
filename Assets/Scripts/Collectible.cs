@@ -45,6 +45,7 @@ public class Collectible : MonoBehaviour
         taken = true;
         GetComponent<Collider>().enabled = false;
         SaveGame.MarkTaken(transform.position);
+        AudioManager.Play(kind == Kind.Star ? AudioManager.Sound.Star : AudioManager.Sound.Coin, kind == Kind.Coin ? 0.06f : 0f);
         Collected?.Invoke(kind);
         if (Juice.Instance != null)
         {

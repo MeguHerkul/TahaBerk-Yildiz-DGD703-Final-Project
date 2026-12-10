@@ -69,6 +69,7 @@ public class ResultScreen : MonoBehaviour
 
     private void Show(bool won)
     {
+        AudioManager.StopMusic();
         player.Frozen = true;
         if (won)
             DOVirtual.DelayedCall(0.45f, () => { SetUpStage(true); ShowPanel(true); }).SetTarget(this);
@@ -125,6 +126,8 @@ public class ResultScreen : MonoBehaviour
 
     private void ShowPanel(bool won)
     {
+        AudioManager.Play(won ? AudioManager.Sound.Win : AudioManager.Sound.Lose);
+        AudioManager.PlayResultMusic(won, won ? 1.2f : 1.5f);
         GameState s = GameState.Instance;
         titleText.text = won ? "LEVEL CLEAR!" : "GAME OVER";
         titleTagGraphic.color = won ? winColor : loseColor;

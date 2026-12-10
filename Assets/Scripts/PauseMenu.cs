@@ -54,6 +54,7 @@ public class PauseMenu : MonoBehaviour
         cameraFollow.enabled = false;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        AudioManager.Play(AudioManager.Sound.UIOpen);
         StartCoroutine(Open());
     }
 
@@ -103,6 +104,7 @@ public class PauseMenu : MonoBehaviour
     public void Resume()
     {
         if (!IsPaused) return;
+        AudioManager.Play(AudioManager.Sound.UIClose);
         overlay.interactable = false;
         anim?.Kill();
         anim = DOTween.Sequence().SetUpdate(true)

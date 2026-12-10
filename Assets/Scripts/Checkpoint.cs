@@ -44,6 +44,7 @@ public class Checkpoint : MonoBehaviour
         if (GameState.Instance != null) GameState.Instance.SaveProgress(spawn);
         if (active) return;
         active = true;
+        AudioManager.Play(AudioManager.Sound.Checkpoint);
         if (Juice.Instance != null)
         {
             Juice.Instance.Sparkle(flag.position + Vector3.up * 1f, new Color(1f, 0.95f, 0.6f), 30, 1.2f);

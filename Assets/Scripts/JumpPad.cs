@@ -14,6 +14,7 @@ public class JumpPad : MonoBehaviour
     {
         if (!other.TryGetComponent(out PlayerController player)) return;
         player.Launch(launchHeight);
+        AudioManager.Play(AudioManager.Sound.Spring, 0.05f);
         model.DOKill(true);
         model.DOPunchScale(new Vector3(0.3f, -0.5f, 0.3f), 0.4f, 6, 0.5f);
     }

@@ -84,6 +84,7 @@ public class GameState : MonoBehaviour
                 coinsTowardLife = 0;
                 Lives++;
                 LifeGained?.Invoke();
+                AudioManager.Play(AudioManager.Sound.LifeUp);
             }
         }
         else

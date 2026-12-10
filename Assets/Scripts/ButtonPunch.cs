@@ -56,12 +56,18 @@ public class ButtonPunch : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         transform.DOKill();
         transform.DOScale(Current, 0.15f).SetEase(Ease.OutBack).SetUpdate(true);
+        bool active = (hovered || selected) && button.interactable;
+        if (active && !wasActive) AudioManager.Play(AudioManager.Sound.UIHover, 0.04f);
+        wasActive = active;
         HoverIcon icon = GetComponentInChildren<HoverIcon>();
         if (icon != null) icon.Play((hovered || selected) && button.interactable);
     }
 
+    private bool wasActive;
+
     private void Punch()
     {
+        AudioManager.Play(AudioManager.Sound.UIClick);
         // Stop any running tween and reset, so fast clicks don't make the button grow.
         transform.DOKill();
         transform.localScale = Vector3.one * Current;

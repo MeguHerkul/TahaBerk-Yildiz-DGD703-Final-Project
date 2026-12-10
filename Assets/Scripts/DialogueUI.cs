@@ -92,6 +92,7 @@ public class DialogueUI : MonoBehaviour
     private void ShowLine()
     {
         string line = lines[index];
+        AudioManager.Play(AudioManager.Sound.Dialogue, 0.05f);
         bodyText.text = line;
         bodyText.maxVisibleCharacters = 0;
         nextHint.gameObject.SetActive(false);
@@ -123,6 +124,7 @@ public class DialogueUI : MonoBehaviour
     /// <summary>Fade the screen out, run "middle" (e.g. move the player), fade back in.</summary>
     public void FadeThrough(Action middle)
     {
+        AudioManager.Play(AudioManager.Sound.Teleport);
         player.Frozen = true;
         if (TransitionScreen.Instance != null)
         {

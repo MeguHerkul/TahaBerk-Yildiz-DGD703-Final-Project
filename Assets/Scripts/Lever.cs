@@ -50,6 +50,7 @@ public class Lever : MonoBehaviour
     {
         pulled = true;
         ShowPrompt(false);
+        AudioManager.Play(AudioManager.Sound.Lever);
         Transform swing = handle != null ? handle : model;
         swing.DOLocalRotate(new Vector3(0f, 0f, -55f), 0.35f, RotateMode.LocalAxisAdd).SetEase(Ease.OutBack);
         model.DOPunchScale(Vector3.one * 0.12f, 0.35f, 6, 0.5f);

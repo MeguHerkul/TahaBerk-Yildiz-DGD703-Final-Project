@@ -61,6 +61,7 @@ public class TreasureChest : MonoBehaviour
     {
         opened = true;
         ShowPrompt(false);
+        AudioManager.Play(AudioManager.Sound.Chest);
 
         model.DOPunchScale(new Vector3(0.15f, -0.15f, 0.15f), 0.3f, 6, 0.5f);
         hinge.DOLocalRotate(new Vector3(-110f, 0f, 0f), 0.45f, RotateMode.LocalAxisAdd).SetEase(Ease.OutBack).SetDelay(0.1f);

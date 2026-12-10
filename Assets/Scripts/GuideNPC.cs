@@ -76,6 +76,7 @@ public class GuideNPC : MonoBehaviour
     private void Appear()
     {
         appeared = true;
+        AudioManager.Play(AudioManager.Sound.Pop);
         model.gameObject.SetActive(true);
         foreach (var c in colliders) c.enabled = true;
 

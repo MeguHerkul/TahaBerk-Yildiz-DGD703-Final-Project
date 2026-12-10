@@ -29,6 +29,7 @@ public class MainMenu : MonoBehaviour
     void OpenMenu()
     {
         pressAnyButtonText.SetActive(false);
+        AudioManager.Play(AudioManager.Sound.MenuStart);
         menuButtons.SetActive(true);
 
         // Continue is only shown when there is a save.

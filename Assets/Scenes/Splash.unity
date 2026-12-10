@@ -162,6 +162,7 @@ MonoBehaviour:
   holdTime: 1
   fadeOutTime: 0.6
   nextScene: MainMenu
+  doneSound: {fileID: 8300000, guid: 09349b5965404391a8b7382d0d0701a6, type: 3}
 --- !u!4 &85020539
 Transform:
   m_ObjectHideFlags: 0

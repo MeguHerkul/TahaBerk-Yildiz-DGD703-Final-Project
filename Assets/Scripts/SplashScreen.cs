@@ -31,6 +31,7 @@ public class SplashScreen : MonoBehaviour
     [SerializeField] private float holdTime = 0.5f;
     [SerializeField] private float fadeOutTime = 0.6f;
     [SerializeField] private string nextScene = "MainMenu";
+    [SerializeField] private AudioClip doneSound;      // soft swell + chime when the bar fills up
 
     private float[] offsets;   // how far below its place each letter is
     private float[] alphas;    // how visible each letter is (0..1)
@@ -74,6 +75,8 @@ public class SplashScreen : MonoBehaviour
 
         // 3) "Done": when the bar is full, the bar and the logo punch.
         float done = barStart + barFillTime;
+        // The sound starts with a short swell, so it begins a little before the punch.
+        if (doneSound != null) intro.InsertCallback(Mathf.Max(0f, done - 0.22f), PlayDoneSound);
         intro.Insert(done, loadingBar.transform.DOPunchScale(new Vector3(0.06f, 0.6f, 0f), 0.4f, 6, 0.5f));
         intro.Insert(done, logo.transform.DOPunchScale(Vector3.one * 0.08f, 0.4f, 6, 0.5f));
 
@@ -81,6 +84,14 @@ public class SplashScreen : MonoBehaviour
         intro.AppendInterval(holdTime);
         intro.Append(screen.DOFade(0f, fadeOutTime).SetEase(Ease.InQuad));
         intro.OnComplete(() => loading.allowSceneActivation = true);
+    }
+
+    private void PlayDoneSound()
+    {
+        AudioListener.volume = GameSettings.MasterVolume;
+        AudioSource source = gameObject.AddComponent<AudioSource>();
+        source.playOnAwake = false;
+        source.PlayOneShot(doneSound, GameSettings.SfxVolume * 0.8f);
     }
 
     private void ApplySpacing()

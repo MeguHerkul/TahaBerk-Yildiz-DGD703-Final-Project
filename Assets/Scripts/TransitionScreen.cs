@@ -66,6 +66,7 @@ public class TransitionScreen : MonoBehaviour
         runnerAnimator.Play("Run", 0, 0f);
         runner.anchoredPosition = new Vector2(startX, groundY);
         group.alpha = 0f;
+        AudioManager.Play(AudioManager.Sound.Teleport);
 
         yield return group.DOFade(1f, coverTime).SetUpdate(true).SetTarget(this).WaitForCompletion();
         middle?.Invoke();
@@ -84,6 +85,7 @@ public class TransitionScreen : MonoBehaviour
 
         // Jump off the right edge; the screen opens while it is in the air.
         runnerAnimator.Play("Jump", 0, 0f);
+        AudioManager.Play(AudioManager.Sound.Jump);
         Sequence leave = DOTween.Sequence().SetUpdate(true).SetTarget(this)
             .Append(runner.DOJumpAnchorPos(new Vector2(2200f, groundY + 120f), 260f, 1, jumpTime).SetEase(Ease.Linear))
             .Insert(jumpTime * 0.35f, group.DOFade(0f, jumpTime * 0.75f));

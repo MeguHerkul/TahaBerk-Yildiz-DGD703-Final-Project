@@ -40,6 +40,7 @@ public class SlideOnActivate : MonoBehaviour
         activations++;
         if (activations < requiredActivations) return;
         done = true;
+        DOVirtual.DelayedCall(delay, () => AudioManager.Play(AudioManager.Sound.Slide, 0.05f));
 
         if (!oneChildAtATime)
         {

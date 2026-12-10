@@ -136,6 +136,7 @@ public class PlayerController : MonoBehaviour
 
         if (transform.position.y < fallLimit) Hurt();
 
+
         if (runDust != null)
         {
             var emission = runDust.emission;
@@ -153,6 +154,7 @@ public class PlayerController : MonoBehaviour
         lastGroundedTime = -1f;
         animator.SetTrigger(JumpHash);
         Squash(new Vector3(-0.12f, 0.25f, -0.12f), 0.25f);
+        AudioManager.Play(AudioManager.Sound.Jump, 0.06f);
     }
 
     /// <summary>Jump pads call this: throws the player up to the given height.</summary>
@@ -170,6 +172,7 @@ public class PlayerController : MonoBehaviour
     {
         Squash(new Vector3(0.18f, -0.22f, 0.18f), 0.22f);
         if (runDust != null) runDust.Emit(8);   // puff when landing
+        if (speed > 4f) AudioManager.Play(AudioManager.Sound.Land, 0.08f);
         // a hard landing kicks up a ring of dust and shakes the camera a little
         if (speed > 9f && Juice.Instance != null)
         {
@@ -196,6 +199,7 @@ public class PlayerController : MonoBehaviour
         if (hurtCooldown > 0f || (GameState.Instance != null && GameState.Instance.IsOver)) return;
         Debug.Log("[Player] hurt by " + cause + " at " + transform.position + " -> back to checkpoint " + spawnPoint);
         hurtCooldown = 1f;
+        AudioManager.Play(AudioManager.Sound.Hurt);
         if (Juice.Instance != null) { Juice.Instance.Shake(0.7f); Juice.Instance.Sparkle(transform.position + Vector3.up * 0.6f, new Color(1f, 0.45f, 0.35f), 18, 1f); }
         bool alive = GameState.Instance == null || GameState.Instance.LoseLife();
         Respawn();

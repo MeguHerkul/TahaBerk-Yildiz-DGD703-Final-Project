@@ -12,6 +12,7 @@ public class GoalFlag : MonoBehaviour
 
     private Vector3 fullScale;
     private bool open;
+    private bool quiet;   // opened at load: no sound
 
     private void Awake()
     {
@@ -23,7 +24,7 @@ public class GoalFlag : MonoBehaviour
     {
         if (GameState.Instance == null) return;
         GameState.Instance.StarsEnoughNow += Open;
-        if (GameState.Instance.HasEnoughStars) Open();
+        if (GameState.Instance.HasEnoughStars) { quiet = true; Open(); quiet = false; }
     }
 
     private void OnDestroy()
@@ -36,6 +37,7 @@ public class GoalFlag : MonoBehaviour
     {
         if (open) return;
         open = true;
+        if (!quiet) AudioManager.Play(AudioManager.Sound.FlagRaise);
         flag.DOKill();
         DOTween.Sequence()
             .Append(flag.DOScale(fullScale, 0.6f).SetEase(Ease.OutBack))

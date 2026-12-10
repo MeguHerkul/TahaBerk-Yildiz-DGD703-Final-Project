@@ -15,6 +15,7 @@ public class PressureButton : MonoBehaviour
     {
         if (pressed || !other.CompareTag("Player")) return;
         pressed = true;
+        AudioManager.Play(AudioManager.Sound.Button);
         visual.DOLocalMoveY(-0.12f, 0.12f).SetRelative().SetEase(Ease.OutQuad);
         visual.DOPunchScale(new Vector3(0.25f, -0.2f, 0.25f), 0.3f, 6, 0.5f);
         onPressed.Invoke();

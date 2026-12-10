@@ -88,6 +88,7 @@ Assets/
 | 12 | Camera | Short shake | Hurt, star, checkpoint | – (script) | Done |
 | 13 | Player | Squash and stretch, landing dust | Jump / land | DOPunchScale | Done |
 | 14 | Checkpoint / goal flag | Hop, spin, wave | Reach / enough stars | DOLocalJump, DOLocalRotate | Done |
+| 15 | Whole game | Music, sound effects and bird ambience (follow the volume sliders) | Actions, menus, results | DOTween.To (music fade) | Done |
 
 ## 9. Playtest
 (Filled in class on 17 December.)
@@ -101,11 +102,19 @@ Assets/
   - Figma: set up the layout of the board and designed the buttons based on my design choices.
   - README: helped with the overall structure of this README.
   - Code: helped with the game scripts. I also used it for guidance by asking questions like "how can I do this?" while building features.
+  - Audio: generated some of the sound effects. I listened to them and had them changed and adjusted until they fit the game.
 
 ## 11. Credits & Licences
 | Asset | Author | Link | Licence |
 |-------|--------|------|---------|
 | Platformer Kit | Kenney | https://kenney.nl/assets/platformer-kit | CC0 |
+| Interface Sounds, Impact Sounds, Digital Audio, Music Jingles | Kenney | https://kenney.nl/assets/category:Audio | CC0 |
+| SFX: The Ultimate 2017 16 bit Mini pack (coin sound) | phoenix1291 | https://opengameart.org/content/sfx-the-ultimate-2017-16-bit-mini-pack | CC0 |
+| Flowerbed Fields [Loop] (menu music) | Zane Little Music | https://opengameart.org/content/flowerbed-fields-loop | CC0 |
+| Happy Adventure (Loop) (game music) | TinyWorlds | https://opengameart.org/content/happy-adventure-loop | CC0 |
+| Funky Victory Loop (No Guitar) (Level Clear music) | Archonic | https://opengameart.org/content/funky-victory-loop-no-guitar | CC0 |
+| Party and Gameover loop, sad theme (Game Over music) | gilzoide | https://opengameart.org/content/party-and-gameover-loop | CC0 |
+| Park ambiences, birds (background ambience) | Thimras | https://opengameart.org/content/park-ambiences | CC0 |
 | DOTween (free) | Demigiant | https://dotween.demigiant.com | DOTween free licence |
 | Lilita One (font) | Juan Montoreano | https://fonts.google.com/specimen/Lilita+One | SIL Open Font License 1.1 |
 | Nunito (font) | Vernon Adams, Cyreal | https://fonts.google.com/specimen/Nunito | SIL Open Font License 1.1 |
