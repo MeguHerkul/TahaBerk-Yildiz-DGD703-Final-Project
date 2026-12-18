@@ -54,6 +54,7 @@ Assets/
   Prefabs/
   Audio/
   Plugins/   DOTween
+  Resources/ DOTween settings
   Settings/  URP
 ```
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game
@@ -62,7 +63,7 @@ Assets/
 ## 7. Screen List
 | # | Screen | What's on it | Goes to | Status |
 |---|--------|--------------|---------|--------|
-| 1 | Splash | Studio name "MEGU" (animated) | Title Screen (auto) | Done |
+| 1 | Splash | Studio name "MEGU" (animated), loading bar | Title Screen (auto) | Done |
 | 2 | Title Screen | Logo, "Press any button", the level in the background | Main Menu | Done |
 | 3 | Main Menu | Continue, New Game, Settings, Quit | Game, Settings, Exit | Done |
 | 4 | Settings | Audio and Graphics tabs, Back | Main Menu / Pause | Done |
@@ -81,7 +82,7 @@ Assets/
 | 5 | HUD | Heart beats, punch / shake on life change | Collect / hurt | DOPunchScale, DOShakeAnchorPos | Done |
 | 6 | Result panel | Pops in, stars pop, coins count up | Level ends | DOScale, DOTween.To | Done |
 | 7 | Scene transition | Silhouette runs and jumps off | Scene change | DOFade, DOJumpAnchorPos | Done |
-| 8 | Settings panel | Pops in, tab punch | Open / tab click | DOScale, DOPunchScale | Done |
+| 8 | Settings panel | Pops in; tab colours blend, tab pops and wiggles, rows slide in one by one | Open / tab click | DOScale, DOColor, DOPunchRotation, DOAnchorPos | Done |
 | 9 | Pause menu | Buttons slide in | ESC | DOAnchorPos, DOFade | Done |
 | 10 | Dialogue box | Pops in, typewriter text | Sign / guide | DOScale, DOTween.To | Done |
 | 11 | Coins / stars | Sparkle burst | Collect | – (particles) | Done |
@@ -91,11 +92,12 @@ Assets/
 | 15 | Whole game | Music, sound effects and bird ambience (follow the volume sliders) | Actions, menus, results | DOTween.To (music fade) | Done |
 
 ## 9. Playtest
-(Filled in class on 17 December.)
-- Tester:
-- What confused them:
-- What they liked:
-- What I changed after the test:
+(Playtested in class on 17 December.)
+- Tester: Miraç Kahraman
+- What confused them: Nothing. There was no negative feedback.
+- What they liked: Pretty much everything.
+- Suggestion: The Audio / Graphics tabs in Settings could have more juice when clicked.
+- What I changed after the test: Tab switching now blends the tab colours, pops and wiggles the chosen tab, squashes the panel a little and slides the rows in one by one. Clicking the open tab only gives a small bounce.
 
 ## 10. AI Use
 - Claude (Anthropic):
