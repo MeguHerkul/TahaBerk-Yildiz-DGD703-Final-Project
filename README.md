@@ -4,7 +4,8 @@
 
 Name: Taha Berk Yıldız · Student No: 240404026 · GitHub: MeguHerkul  
 Unity version: 6000.3.10f1  
-Figma board: https://www.figma.com/design/hfcsqAZUcH07Gi3Bssk5ZN/Floatland_UI
+Figma board: https://www.figma.com/design/hfcsqAZUcH07Gi3Bssk5ZN/Floatland_UI  
+Gameplay video: `Video/TahaBerk-Yildiz-Gameplay.mp4`
 
 ## 1. Concept
 Floatland is a small open-world 3D platformer inspired by Super Mario Odyssey and Super Mario 3D Land. The level is a group of floating sky islands that the player can explore freely, running, jumping and solving small puzzles along the way. The 3 hidden stars can be found in any order, and coins are spread across the islands. The goal flag only opens when the player has found at least 2 stars.
@@ -56,9 +57,10 @@ Assets/
   Plugins/   DOTween
   Resources/ DOTween settings
   Settings/  URP
+Video/       TahaBerk-Yildiz-Gameplay.mp4
 ```
 - Scenes in Build order: 0 Splash · 1 MainMenu · 2 Game
-- Naming: PascalCase, no spaces, no Turkish characters (e.g. `Icon_Flag.png`, `ButtonPunch.cs`)
+- Naming: PascalCase, no spaces, no Turkish characters (e.g. `UI_Icon_Flag.png`, `ButtonPunch.cs`)
 
 ## 7. Screen List
 | # | Screen | What's on it | Goes to | Status |
